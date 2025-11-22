@@ -67,6 +67,7 @@ namespace listbox_med_Linus12
                 })
                 .ToList();
 
+            // Refresh the list box
             listBox1.Items.Clear();
             foreach (string contact in searchContacts)
             {
@@ -78,6 +79,7 @@ namespace listbox_med_Linus12
 
         private void Läggtill_Click(object sender, EventArgs e)
         {
+            // User inputs info
             string namn = NamnBox.Text.Trim();
             string efternamn = Efternamnbox.Text.Trim();
             string nummer = Nummerbox.Text.Trim();
@@ -114,6 +116,7 @@ namespace listbox_med_Linus12
                         || existingEmail.Equals(mail, StringComparison.OrdinalIgnoreCase);
                 });
 
+                //Check for email and phone duplicates
                 if (duplicateExists)
                 {
                     MessageBox.Show("En kontakt med samma nummer eller e-post finns redan.", "Dublett", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -134,14 +137,17 @@ namespace listbox_med_Linus12
             }
             else
             {
+                //Error message for invalid input
                 MessageBox.Show("Ogiltigt format i ett eller flera fält. Kontrollera namn, efternamn och nummer.", "Fel", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 
         private void Redi_Click(object sender, EventArgs e)
         {
+            //User selects contact to edit
             int index = listBox1.SelectedIndex;
 
+            // Check if a contact is selected
             if (index < 0)
             {
                 MessageBox.Show("Välj en kontakt att redigera.", "Info", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -154,7 +160,7 @@ namespace listbox_med_Linus12
             string adress = AdressBox.Text.Trim();
             string mail = Mail.Text.Trim();
 
-            // Hämta gamla kontakt
+            // Get old contact details
             string kontakt = searchContacts[index];
             string[] delar = kontakt.Split('-');
 
@@ -164,12 +170,14 @@ namespace listbox_med_Linus12
             string gammalMail = delar.Length > 3 ? delar[3].Trim() : "";
             string favorit = delar.Length > 4 ? delar[4].Trim() : "";
 
+            // Use old values if fields are empty
             if (string.IsNullOrWhiteSpace(namn)) namn = gammaltNamn;
             if (string.IsNullOrWhiteSpace(efternamn)) efternamn = "";
             if (string.IsNullOrWhiteSpace(nummer)) nummer = gammaltNummer;
             if (string.IsNullOrWhiteSpace(adress)) adress = gammalAdress;
             if (string.IsNullOrWhiteSpace(mail)) mail = gammalMail;
 
+            //Add the edited contact, sort the list, display message and clear fields
             string nyKontakt = $"{namn} {efternamn} - {nummer} - {adress} - {mail} - {favorit}";
             searchContacts[index] = nyKontakt;
 
@@ -187,19 +195,23 @@ namespace listbox_med_Linus12
 
         private void Tabort_Click(object sender, EventArgs e)
         {
+            //User selects contact to delete
             int index = listBox1.SelectedIndex;
 
+            // Check if a contact is selected
             if (index < 0)
             {
                 MessageBox.Show("Välj en kontakt att ta bort.", "Info", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
 
+            // Confirm deletion
             DialogResult result = MessageBox.Show("Är du säker på att du vill ta bort denna kontakt?",
                                                   "Bekräfta borttagning",
                                                   MessageBoxButtons.YesNo,
                                                   MessageBoxIcon.Question);
 
+            //Delete contact if confirmed
             if (result == DialogResult.Yes)
             {
                 searchContacts.RemoveAt(index);
@@ -219,6 +231,7 @@ namespace listbox_med_Linus12
 
         private void Clear_Click(object sender, EventArgs e)
         {
+            // User can decide to clear the entire list
             if (listBox1.Items.Count == 0)
             {
                 MessageBox.Show("Listan är redan tom.", "Info", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -247,7 +260,7 @@ namespace listbox_med_Linus12
             listBox1.ClearSelected();
         }
 
-        // Search function (live filter)
+        // Search function
         private void SearchBar_TextChanged(object sender, EventArgs e)
         {
             string search = SearchBar.Text.Trim().ToLower();
@@ -266,7 +279,7 @@ namespace listbox_med_Linus12
 
         private void listBox1_SelectedIndexChanged(object sender, EventArgs e)
         {
-            // Optional: fill boxes when a contact is selected
+            // Fill boxes when a contact is selected to be edited or deleted
             if (listBox1.SelectedIndex >= 0)
             {
                 string kontakt = listBox1.SelectedItem.ToString();
@@ -300,7 +313,7 @@ namespace listbox_med_Linus12
             return true;
         }
 
-        // ⭐ Toggle favorite status
+        // Toggle favorite status
         private void MarkFav_Click(object sender, EventArgs e)
         {
             int index = listBox1.SelectedIndex;
@@ -314,7 +327,7 @@ namespace listbox_med_Linus12
             string kontakt = searchContacts[index];
             string[] delar = kontakt.Split('-');
 
-            // Make sure we have a fifth part (favorite field)
+            // Make sure we have a fifth part to save our data
             if (delar.Length < 5)
             {
                 Array.Resize(ref delar, 5);
@@ -326,18 +339,18 @@ namespace listbox_med_Linus12
             // Toggle favorite
             if (isFav == "⭐")
             {
-                delar[4] = ""; // Remove star
+                delar[4] = ""; 
             }
             else
             {
-                delar[4] = "⭐"; // Add star
+                delar[4] = "⭐"; 
             }
 
             // Rebuild the contact string
             string nyKontakt = $"{delar[0].Trim()} - {delar[1].Trim()} - {delar[2].Trim()} - {delar[3].Trim()} - {delar[4].Trim()}";
             searchContacts[index] = nyKontakt;
 
-            SortContacts(); // refresh list
+            SortContacts(); 
         }
     }
 }
